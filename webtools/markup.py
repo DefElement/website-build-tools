@@ -213,7 +213,7 @@ def list_contributors(format: str = "html") -> str:
                 if len(page) == 0:
                     break
                 for user in page:
-                    if user.login not in included and user.login != "github-actions[bot]":
+                    if user.login not in included and not user.login.endswith("[bot]"):
                         extras.append((user.login, user.name))
                 i += 1
             if len(extras) > 0:
