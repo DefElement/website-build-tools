@@ -4,17 +4,17 @@ import os
 import re
 import shlex
 import typing
-from github import Github
 import warnings
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from urllib.parse import quote_plus
+
+from github import Github
 
 from webtools import settings
 from webtools.code_markup import code_highlight
 from webtools.tools import comma_and_join
 
-
-page_references: typing.List[str] = []
+page_references: list[str] = []
 
 
 def to_id(txt: str) -> str:
@@ -37,7 +37,7 @@ def cap_first(txt: str) -> str:
     return txt[:1].upper() + txt[1:]
 
 
-def heading(hx: str, content: str, style: typing.Optional[str] = None) -> str:
+def heading(hx: str, content: str, style: str | None = None) -> str:
     """Create heading.
 
     Args:
@@ -54,7 +54,7 @@ def heading(hx: str, content: str, style: typing.Optional[str] = None) -> str:
     return out
 
 
-def heading_with_self_ref(hx: str, content: str, style: typing.Optional[str] = None) -> str:
+def heading_with_self_ref(hx: str, content: str, style: str | None = None) -> str:
     """Create heading with self reference.
 
     Args:
@@ -72,7 +72,7 @@ def heading_with_self_ref(hx: str, content: str, style: typing.Optional[str] = N
     return out
 
 
-def format_names(names: typing.List[str], format: str) -> str:
+def format_names(names: list[str], format: str) -> str:
     """Format names.
 
     Args:
@@ -106,7 +106,7 @@ def format_names(names: typing.List[str], format: str) -> str:
             return comma_and_join(formatted_names)
 
 
-def person_sort_key(p: typing.Dict):
+def person_sort_key(p: dict):
     """Key used to sort people for the contributors and citation lists."""
     if "github" in p:
         if p["github"] in settings.owners:
@@ -285,12 +285,11 @@ def preprocess(content: str) -> str:
     """
     assert settings.dir_path is not None
     for file in os.listdir(settings.dir_path):
-        if file.endswith(".md"):
-            if f"{{{{{file}}}}}" in content:
-                with open(os.path.join(settings.dir_path, file)) as f:
-                    content = content.replace(
-                        f"{{{{{file}}}}}", f.read().replace(f"]({settings.url}", "](")
-                    )
+        if file.endswith(".md") and f"{{{{{file}}}}}" in content:
+            with open(os.path.join(settings.dir_path, file)) as f:
+                content = content.replace(
+                    f"{{{{{file}}}}}", f.read().replace(f"]({settings.url}", "](")
+                )
 
     if "{{list contributors}}" in content:
         content = content.replace("{{list contributors}}", list_contributors())
@@ -337,7 +336,7 @@ def insert_dates(txt: str) -> str:
     Returns:
         Text with dates inserted
     """
-    now = datetime.now()
+    now = datetime.now(tz=timezone(timedelta()))
     txt = txt.replace("{{date:Y}}", now.strftime("%Y"))
     txt = txt.replace("{{date:D-M-Y}}", now.strftime("%d-%B-%Y"))
 
@@ -358,7 +357,7 @@ def markup(content: str, root_dir: str = "") -> str:
     content = preprocess(content)
     content = content.replace("\\vec", "\\mathbf")
 
-    nomd: typing.List[str] = []
+    nomd: list[str] = []
     while "<nomd>" in content:
         before, after = content.split("<nomd>", 1)
         inner, after = after.split("</nomd>", 1)
@@ -370,7 +369,7 @@ def markup(content: str, root_dir: str = "") -> str:
     ulopen = False
     liopen = False
     code = False
-    lang: typing.Optional[str] = None
+    lang: str | None = None
 
     for line in content.split("\n"):
         if line.startswith("```"):
@@ -544,7 +543,6 @@ def add_citation(matches: typing.Match[str]) -> str:
     Returns:
         HTML
     """
-    global page_references
     from webtools.citations import markup_citation
 
     ref = {}

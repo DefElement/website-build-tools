@@ -1,7 +1,6 @@
 """HTML tools."""
 
 import os
-import typing
 
 from webtools import settings
 from webtools.markup import insert_dates
@@ -9,8 +8,8 @@ from webtools.markup import insert_dates
 
 def make_html_page(
     content: str,
-    pagetitle: typing.Optional[str] = None,
-    extra_head: typing.Optional[str] = None,
+    pagetitle: str | None = None,
+    extra_head: str | None = None,
 ) -> str:
     """Make a HTML page.
 
