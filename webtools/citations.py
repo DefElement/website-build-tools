@@ -6,7 +6,7 @@ import typing
 from webtools.tools import comma_and_join
 
 
-def markup_authors(a: typing.Union[str, typing.List[str]], format: str = "HTML") -> str:
+def markup_authors(a: str | list[str], format: str = "HTML") -> str:
     """Markup authors.
 
     Args:
@@ -24,7 +24,7 @@ def markup_authors(a: typing.Union[str, typing.List[str]], format: str = "HTML")
         return comma_and_join(a)
 
 
-def markup_citation(r: typing.Dict[str, typing.Any], format: str = "HTML") -> str:
+def markup_citation(r: dict[str, typing.Any], format: str = "HTML") -> str:
     """Markup citations.
 
     Args:
@@ -152,7 +152,7 @@ def html_to_tex(txt: str) -> str:
     return txt
 
 
-def make_bibtex(id: str, r: typing.Dict[str, typing.Any]) -> str:
+def make_bibtex(id: str, r: dict[str, typing.Any]) -> str:
     """Make BibTex.
 
     Args:

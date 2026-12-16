@@ -4,6 +4,7 @@ import os
 import typing
 
 import yaml
+
 from webtools import settings
 
 
@@ -21,7 +22,7 @@ def mkdir(path: str):
         os.mkdir(path)
 
 
-def parse_metadata(content: str) -> typing.Tuple[typing.Dict[str, typing.Any], str]:
+def parse_metadata(content: str) -> tuple[dict[str, typing.Any], str]:
     """Parse metadata.
 
     Args:
@@ -32,7 +33,7 @@ def parse_metadata(content: str) -> typing.Tuple[typing.Dict[str, typing.Any], s
     """
     from webtools.markup import preprocess
 
-    metadata: typing.Dict[str, typing.Any] = {"title": None}
+    metadata: dict[str, typing.Any] = {"title": None}
     if content.startswith("--\n"):
         metadata_in, content = content[3:].split("\n--\n", 1)
         metadata.update(yaml.load(metadata_in, Loader=yaml.FullLoader))
@@ -56,7 +57,7 @@ def html_local(path: str) -> str:
     return path[len(settings.html_path) :]
 
 
-def comma_and_join(ls: typing.List[str], oxford_comma: bool = True) -> str:
+def comma_and_join(ls: list[str], oxford_comma: bool = True) -> str:
     """Join a list with commas and an and between the last two items."""
     if len(ls) == 1:
         return ls[0]
@@ -65,7 +66,7 @@ def comma_and_join(ls: typing.List[str], oxford_comma: bool = True) -> str:
     return ", ".join(ls[:-1]) + ("," if oxford_comma else "") + " and " + ls[-1]
 
 
-def insert_author_info(content: str, authors: typing.List[str], url: str) -> str:
+def insert_author_info(content: str, authors: list[str], url: str) -> str:
     """Insert author info into content.
 
     Args:

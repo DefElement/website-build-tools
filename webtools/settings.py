@@ -2,19 +2,19 @@
 
 import typing as _typing
 
-dir_path: _typing.Optional[str] = None
-html_path: _typing.Optional[str] = None
-template_path: _typing.Optional[str] = None
-github_token: _typing.Optional[str] = None
+dir_path: str | None = None
+html_path: str | None = None
+template_path: str | None = None
+github_token: str | None = None
 
-owners: _typing.List[str] = []
-editors: _typing.List[str] = []
-contributors: _typing.List[_typing.Dict[str, str]] = []
-url: _typing.Optional[str] = None
-website_name: _typing.List[_typing.Optional[str]] = [None, None]
-local_prefix: _typing.Optional[str] = None
-repo: _typing.Optional[str] = None
+owners: list[str] = []
+editors: list[str] = []
+contributors: list[dict[str, str]] = []
+url: str | None = None
+website_name: list[str | None] = [None, None]
+local_prefix: str | None = None
+repo: str | None = None
 
-re_extras: _typing.List[_typing.Tuple[str, _typing.Callable]] = []
-str_extras: _typing.List[_typing.Tuple[str, str]] = []
-insert_links: _typing.Optional[_typing.Callable] = None
+re_extras: list[tuple[str, _typing.Callable]] = []
+str_extras: list[tuple[str, str]] = []
+insert_links: _typing.Callable | None = None

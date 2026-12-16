@@ -1,19 +1,19 @@
 """Highlighting for code snippets."""
 
 import re
+
 from webtools import settings
 from webtools.tools import join, mkdir
-import typing
 
 try:
     import fortran77punchcards
 
-    f77: typing.Optional[int] = 0
+    f77: int | None = 0
 except ModuleNotFoundError:
     f77 = None
 
 
-def _highlight(txt: str, comment_start: str, keywords: typing.List[str]) -> str:
+def _highlight(txt: str, comment_start: str, keywords: list[str]) -> str:
     """General highlight function."""
     out = []
     txt = txt.replace(" ", "&nbsp;")
@@ -145,7 +145,7 @@ def bash_highlight(txt: str) -> str:
     return "<br />".join(txt.split("\n"))
 
 
-def code_highlight(txt: str, lang: typing.Optional[str] = None):
+def code_highlight(txt: str, lang: str | None = None):
     global f77
 
     if f77 is not None and lang == "fortran77":
